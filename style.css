@@ -73,39 +73,38 @@ body {
 }
 
 .duelo {
-  position: relative;
-  margin: -12px -12px 22px;
+  width: min(100%, 620px);
+  margin: 0 auto 24px;
+  padding: 8px;
   overflow: hidden;
-  border: 2px solid var(--ink);
+  border: 3px solid var(--ink);
   border-radius: 10px;
   background-color: #22284b;
+  box-shadow: 4px 4px 0 var(--ink);
 }
 
 .duelo img {
   display: block;
   width: 100%;
-  height: clamp(150px, 28vw, 300px);
+  max-height: 360px;
   object-fit: contain;
   object-position: center;
 }
 
-.versus {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  width: 62px;
-  aspect-ratio: 1;
-  place-items: center;
-  border: 3px solid #fff4d7;
-  border-radius: 50%;
-  background-color: #b53750;
-  color: #fff4d7;
-  font-family: Impact, "Arial Black", sans-serif;
-  font-size: 1.45rem;
-  text-shadow: 2px 2px 0 var(--ink);
-  box-shadow: 0 0 0 4px var(--ink);
-  transform: translate(-50%, -50%) rotate(-8deg);
+.duelo figcaption {
+  padding: 7px 2px 1px;
+  color: #fff0c8;
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+.duelo figcaption a {
+  color: #f4cf74;
+  font-weight: 700;
+}
+
+.duelo figcaption a:hover {
+  color: #fff;
 }
 
 .titulo-pagina {
@@ -395,12 +394,7 @@ button:focus-visible {
   }
 
   .duelo {
-    margin: -10px -9px 18px;
-  }
-
-  .versus {
-    width: 48px;
-    font-size: 1.1rem;
+    margin-bottom: 18px;
   }
 
   .formulario {
