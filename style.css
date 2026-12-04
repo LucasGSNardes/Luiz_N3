@@ -37,7 +37,7 @@ body {
   margin: auto;
   padding: clamp(24px, 5vw, 46px);
   border: 3px solid var(--ink);
-  border-radius: 18px;
+  border-radius: 0;
   background-color: var(--paper);
   box-shadow: 9px 10px 0 #17142b, 0 20px 38px rgb(8 10 25 / 34%);
 }
@@ -49,7 +49,7 @@ body {
   margin: 0 auto 16px;
   padding: 7px 14px;
   border: 2px solid var(--ink);
-  border-radius: 8px;
+  border-radius: 0;
   background-color: #b53750;
   color: #fff4d7;
   content: "JOESTAR EXPRESS · TOKYO → CAIRO · 1988";
@@ -78,7 +78,7 @@ body {
   padding: 8px;
   overflow: hidden;
   border: 3px solid var(--ink);
-  border-radius: 10px;
+  border-radius: 0;
   background-color: #22284b;
   box-shadow: 4px 4px 0 var(--ink);
 }
@@ -126,7 +126,7 @@ body {
   margin: 20px auto 28px;
   padding: 8px 15px;
   border: 1px dashed #90724c;
-  border-radius: 8px;
+  border-radius: 0;
   background-color: #ead9b2;
   color: #39304b;
   font-size: 0.9rem;
@@ -140,7 +140,7 @@ body {
   margin: 23px auto 0;
   padding: 8px 14px;
   border: 1px solid #fff0c8;
-  border-radius: 8px;
+  border-radius: 0;
   background-color: #252849;
   color: #fff0c8;
   font-size: 0.8rem;
@@ -159,7 +159,7 @@ body {
   min-width: 0;
   padding: 12px 14px;
   border: 2px solid #4e405f;
-  border-radius: 9px;
+  border-radius: 0;
   background-color: #fffdf5;
   color: var(--ink);
   font: inherit;
@@ -178,7 +178,7 @@ button:focus-visible {
 .botao-adicionar {
   padding: 11px 18px;
   border: 2px solid var(--ink);
-  border-radius: 9px;
+  border-radius: 0;
   background-color: var(--gold);
   color: #241934;
   font: inherit;
@@ -197,7 +197,7 @@ button:focus-visible {
   margin: 18px 0 0;
   padding: 12px 14px;
   border: 2px solid #9b642d;
-  border-radius: 9px;
+  border-radius: 0;
   background-color: #fff0c9;
   color: #633a1c;
   line-height: 1.5;
@@ -208,7 +208,7 @@ button:focus-visible {
   margin: 24px auto 11px;
   padding: 7px 14px;
   border: 2px solid var(--ink);
-  border-radius: 8px;
+  border-radius: 0;
   background-color: #e7bd55;
   color: #2b203b;
   font-size: 0.76rem;
@@ -235,7 +235,7 @@ button:focus-visible {
   padding: 13px 14px;
   border: 2px solid #332845;
   border-left: 9px solid #5667b3;
-  border-radius: 10px;
+  border-radius: 0;
   background-color: var(--paper-light);
   box-shadow: 4px 4px 0 #d6c398;
 }
@@ -259,7 +259,7 @@ button:focus-visible {
   flex: 0 0 auto;
   padding: 5px 9px;
   border: 1px solid rgb(33 26 54 / 26%);
-  border-radius: 8px;
+  border-radius: 0;
   background-color: #e5dcf0;
   color: #38244d;
   font-size: 0.69rem;
@@ -312,7 +312,7 @@ button:focus-visible {
   flex: 0 0 auto;
   padding: 8px 11px;
   border: 2px solid var(--ink);
-  border-radius: 8px;
+  border-radius: 0;
   color: #fffdf5;
   font: inherit;
   font-size: 0.78rem;
@@ -339,7 +339,7 @@ button:focus-visible {
 .vazio {
   padding: 28px 18px;
   border: 2px dashed #75627f;
-  border-radius: 10px;
+  border-radius: 0;
   background-color: #fff9e9;
   color: #5d526d;
   text-align: center;
@@ -370,7 +370,7 @@ button:focus-visible {
   .cartao {
     margin: auto 0;
     padding: 25px 17px;
-    border-radius: 15px;
+    border-radius: 0;
     box-shadow: 6px 7px 0 #17142b, 0 16px 30px rgb(8 10 25 / 32%);
   }
 
