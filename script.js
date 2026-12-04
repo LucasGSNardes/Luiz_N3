@@ -48,20 +48,12 @@ async function carregarLista() {
 // Esta função roda quando alguém clica no botão "Adicionar".
 // ---------------------------------------------------------------------
 async function adicionarTarefa() {
-  // Passo 1: use a peça lerTitulo() e guarde o resultado
-  //          em uma variável chamada titulo.
+  const titulo = lerTitulo();
+  const prioridade = lerPrioridade();
 
-  // Passo 2: use a peça lerPrioridade() e guarde o resultado
-  //          em uma variável chamada prioridade.
-
-  // Passo 3: use a peça criarTarefa(titulo, prioridade).
-  //          Não esqueça do await na frente!
-
-  // Passo 4: use a peça limparFormulario().
-
-  // Passo 5: chame carregarLista() para a tela atualizar.
-  //          Não esqueça do await na frente!
-
+  await criarTarefa(titulo, prioridade);
+  limparFormulario();
+  await carregarLista();
 }
 
 // ---------------------------------------------------------------------
