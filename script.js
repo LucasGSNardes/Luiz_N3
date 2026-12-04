@@ -38,16 +38,9 @@ const NOME_DO_GRUPO = "Stardust Crusaders - Lucas e Kauã";
 // Esta função roda sozinha quando a página abre.
 // ---------------------------------------------------------------------
 async function carregarLista() {
-  // Passo 1: busque as tarefas na API e guarde em uma variável.
-  //          Escreva a linha abaixo (sem as barras):
-  //
-  //          const tarefas = await buscarTarefas();
-
-  // Passo 2: desenhe as tarefas na tela.
-  //          Escreva a linha abaixo (sem as barras):
-  //
-  //          desenharTarefas(tarefas);
-
+  const tarefas = await buscarTarefas();
+  desenharTarefas(tarefas);
+  mostrarContador(`${tarefas.length} ${tarefas.length === 1 ? "missão" : "missões"}`);
 }
 
 // ---------------------------------------------------------------------
