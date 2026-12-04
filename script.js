@@ -1,52 +1,16 @@
-// =====================================================================
-//  LISTA DE TAREFAS - TRABALHO DE DESENVOLVIMENTO WEB
-//
-//  Este arquivo tem 3 partes:
-//
-//    PARTE 1 - CONFIGURAÇÃO ..... o nome do grupo            (Missão 1)
-//    PARTE 2 - MISSÕES .......... vocês montam as funções    (Missões 2 a 5)
-//    PARTE 3 - PEÇAS PRONTAS .... NÃO PRECISA MEXER, é só usar
-//
-//  Funciona como um LEGO: as peças já existem (Parte 3).
-//  O trabalho do grupo é encaixar as peças na ordem certa (Parte 2).
-//  O manual de cada peça está no arquivo TRABALHO.md.
-// =====================================================================
 
-
-// =====================================================================
-//  PARTE 1 - CONFIGURAÇÃO
-// =====================================================================
-
-// Endereço da API (o servidor que guarda as tarefas). Não mude.
 const API_URL = "https://api-production-7f711ce6.up.railway.app";
 
-// MISSÃO 1: escrevam o nome do grupo entre as aspas.
-// A turma inteira usa a mesma API. É o nome do grupo que separa
-// as tarefas de vocês das tarefas dos outros grupos.
-// Escolham um nome que nenhum outro grupo vai usar.
-// Exemplo: const NOME_DO_GRUPO = "Grupo 3 - Ana, João e Bia";
+
 const NOME_DO_GRUPO = "Stardust Crusaders - Lucas e Kauã";
 
 
-// =====================================================================
-//  PARTE 2 - MISSÕES
-//  Escreva o código dentro de cada função, embaixo dos comentários.
-// =====================================================================
-
-// ---------------------------------------------------------------------
-// MISSÃO 2: mostrar as tarefas na tela
-// Esta função roda sozinha quando a página abre.
-// ---------------------------------------------------------------------
 async function carregarLista() {
   const tarefas = await buscarTarefas();
   desenharTarefas(tarefas);
   mostrarContador(`${tarefas.length} ${tarefas.length === 1 ? "missão" : "missões"}`);
 }
 
-// ---------------------------------------------------------------------
-// MISSÃO 3: adicionar uma tarefa nova
-// Esta função roda quando alguém clica no botão "Adicionar".
-// ---------------------------------------------------------------------
 async function adicionarTarefa() {
   const titulo = lerTitulo();
   const prioridade = lerPrioridade();
@@ -56,36 +20,19 @@ async function adicionarTarefa() {
   await carregarLista();
 }
 
-// ---------------------------------------------------------------------
-// MISSÃO 4: concluir uma tarefa
-// Esta função roda quando alguém clica no botão "Concluir".
-// O "id" é o número da tarefa que foi clicada.
-// ---------------------------------------------------------------------
+
 async function concluirTarefa(id) {
   await mudarStatus(id, "concluida");
   await carregarLista();
 }
 
-// ---------------------------------------------------------------------
-// MISSÃO 5: apagar uma tarefa
-// Esta função roda quando alguém clica no botão "Apagar".
-// O "id" é o número da tarefa que foi clicada.
-// ---------------------------------------------------------------------
 async function removerTarefa(id) {
   await apagarTarefa(id);
   await carregarLista();
 }
 
 
-// =====================================================================
-//  PARTE 3 - PEÇAS PRONTAS
-//  Não precisa mexer daqui para baixo. É só usar na Parte 2.
-//  (Mas pode ler à vontade para ver como funciona!)
-// =====================================================================
 
-// ---------- Peças que conversam com a API ----------
-
-// Busca na API todas as tarefas do grupo. Devolve uma lista.
 async function buscarTarefas() {
   const tarefas = await chamarApi("GET", "/tarefas?responsavel=" + encodeURIComponent(NOME_DO_GRUPO));
   return tarefas || [];
@@ -115,26 +62,20 @@ async function apagarTarefa(id) {
   return chamarApi("DELETE", "/tarefas/" + id);
 }
 
-// ---------- Peças que mexem na tela ----------
-
-// Devolve o texto que a pessoa digitou no campo de título.
 function lerTitulo() {
   return document.querySelector("#campo-titulo").value.trim();
 }
 
-// Devolve a prioridade escolhida: "baixa", "media" ou "alta".
 function lerPrioridade() {
   return document.querySelector("#campo-prioridade").value;
 }
 
-// Apaga o que estava digitado, deixando pronto para a próxima tarefa.
 function limparFormulario() {
   document.querySelector("#campo-titulo").value = "";
   document.querySelector("#campo-prioridade").value = "media";
   document.querySelector("#campo-titulo").focus();
 }
 
-// Mostra uma mensagem na caixa amarela de avisos.
 function mostrarAviso(mensagem) {
   document.querySelector("#aviso").textContent = mensagem;
 }
@@ -144,17 +85,6 @@ function mostrarContador(texto) {
   document.querySelector("#contador").textContent = texto;
 }
 
-// Recebe uma lista de tarefas e desenha todas elas na tela.
-// Cada tarefa vira um pedaço de HTML assim (as classes são usadas no style.css):
-//
-//   <li class="tarefa prioridade-alta">
-//     <span class="titulo">Estudar HTML</span>
-//     <span class="etiqueta">Alta</span>
-//     <button class="botao-concluir">Concluir</button>
-//     <button class="botao-apagar">Apagar</button>
-//   </li>
-//
-// Quando a tarefa está concluída, o <li> ganha também a classe "concluida".
 function desenharTarefas(tarefas) {
   const lista = document.querySelector("#lista-tarefas");
   lista.innerHTML = "";
@@ -205,12 +135,9 @@ function desenharTarefas(tarefas) {
   }
 }
 
-// ---------- Motor (usado pelas peças acima) ----------
-
 const NOMES_DAS_PRIORIDADES = { baixa: "Baixa", media: "Média", alta: "Alta" };
 
 // Faz o pedido para a API e devolve a resposta.
-// Se algo der errado, mostra um aviso na tela e devolve null.
 async function chamarApi(metodo, caminho, dados) {
   const opcoes = { method: metodo };
 
@@ -222,7 +149,6 @@ async function chamarApi(metodo, caminho, dados) {
   try {
     const resposta = await fetch(API_URL + caminho, opcoes);
 
-    // 204 quer dizer "deu certo e não tem nada para devolver" (é o caso do apagar).
     if (resposta.status === 204) {
       mostrarAviso("");
       return true;
@@ -236,7 +162,6 @@ async function chamarApi(metodo, caminho, dados) {
       return null;
     }
 
-    // Deu certo. Se foi uma alteração (criar, mudar, apagar), limpa o aviso antigo.
     if (metodo !== "GET") {
       mostrarAviso("");
     }
@@ -248,10 +173,8 @@ async function chamarApi(metodo, caminho, dados) {
   }
 }
 
-// ---------- Ligação dos botões e início da página ----------
-
 document.querySelector("#form-tarefa").addEventListener("submit", (evento) => {
-  evento.preventDefault(); // impede a página de recarregar ao enviar o formulário
+  evento.preventDefault(); 
   adicionarTarefa();
 });
 
