@@ -62,11 +62,8 @@ async function adicionarTarefa() {
 // O "id" é o número da tarefa que foi clicada.
 // ---------------------------------------------------------------------
 async function concluirTarefa(id) {
-  // Passo 1: use a peça mudarStatus(id, "concluida").
-  //          Não esqueça do await na frente!
-
-  // Passo 2: chame carregarLista() para a tela atualizar.
-
+  await mudarStatus(id, "concluida");
+  await carregarLista();
 }
 
 // ---------------------------------------------------------------------
