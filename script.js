@@ -72,11 +72,8 @@ async function concluirTarefa(id) {
 // O "id" é o número da tarefa que foi clicada.
 // ---------------------------------------------------------------------
 async function removerTarefa(id) {
-  // Passo 1: use a peça apagarTarefa(id).
-  //          Não esqueça do await na frente!
-
-  // Passo 2: chame carregarLista() para a tela atualizar.
-
+  await apagarTarefa(id);
+  await carregarLista();
 }
 
 
