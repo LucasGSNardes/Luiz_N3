@@ -1,0 +1,339 @@
+:root {
+  color-scheme: dark;
+  --noite: #100c18;
+  --painel: #21182f;
+  --painel-claro: #2b203c;
+  --texto: #f7f1ff;
+  --texto-suave: #c5b9d3;
+  --dourado: #f0c96b;
+  --linha: #49385e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* A página inteira: uma noite estrelada rumo ao Egito. */
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 38px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--texto);
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at 15% 12%, rgb(110 67 151 / 28%), transparent 34rem),
+    radial-gradient(ellipse at 88% 82%, rgb(132 77 45 / 17%), transparent 29rem),
+    var(--noite);
+}
+
+/* O diário central das missões. */
+.cartao {
+  position: relative;
+  width: min(100%, 860px);
+  margin: auto;
+  padding: clamp(24px, 5vw, 46px);
+  overflow: hidden;
+  border: 1px solid #5d4874;
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgb(43 32 60 / 98%), rgb(28 21 40 / 98%));
+  box-shadow: 0 24px 70px rgb(0 0 0 / 42%), inset 0 1px 0 rgb(255 255 255 / 7%);
+}
+
+.cartao::before {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--dourado);
+  content: "✦  PART 3 · EGYPT TOUR · 1988  ✦";
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-align: center;
+}
+
+/* O título da página e a linha dourada do diário. */
+.titulo-pagina {
+  margin: 0;
+  color: #fffaff;
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: clamp(2rem, 6vw, 3.65rem);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  line-height: 1.02;
+  text-align: center;
+  text-shadow: 0 3px 0 #5b3974, 0 0 28px rgb(196 148 255 / 25%);
+  text-transform: uppercase;
+}
+
+.titulo-pagina span {
+  display: block;
+  margin-top: 12px;
+  color: var(--dourado);
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-size: 0.34em;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+}
+
+/* O nome que identifica as tarefas deste grupo na API. */
+.dono {
+  margin: 18px 0 30px;
+  color: var(--texto-suave);
+  font-size: 0.94rem;
+  text-align: center;
+}
+
+/* Créditos com os nomes de quem criou a lista. */
+.rodape {
+  width: min(100%, 860px);
+  margin: 22px auto 0;
+  color: #aa9bbd;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* Campo da missão, prioridade e botão de adicionar. */
+.formulario {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 145px auto;
+  gap: 11px;
+}
+
+.campo {
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #554367;
+  border-radius: 10px;
+  background: #171120;
+  color: var(--texto);
+  font: inherit;
+}
+
+.campo::placeholder {
+  color: #9484a6;
+}
+
+.campo:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--dourado);
+  outline-offset: 3px;
+}
+
+.botao-adicionar {
+  padding: 12px 18px;
+  border: 1px solid #f5d98c;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f0ca70, #dba844);
+  color: #281c2e;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition: filter 160ms ease, transform 160ms ease;
+}
+
+.botao-adicionar:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+/* Mensagens da API e total de missões. */
+.aviso {
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  border: 1px solid #80632d;
+  border-radius: 10px;
+  background: #352918;
+  color: #ffe5a1;
+  line-height: 1.5;
+}
+
+.contador {
+  margin: 25px 0 10px;
+  color: var(--dourado);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Cartões de cada missão. */
+.lista {
+  display: grid;
+  gap: 11px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tarefa {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 13px 14px;
+  border: 1px solid var(--linha);
+  border-left: 5px solid #8f73ac;
+  border-radius: 11px;
+  background: linear-gradient(110deg, rgb(54 41 72 / 95%), rgb(35 27 49 / 95%));
+  box-shadow: 0 5px 14px rgb(0 0 0 / 14%);
+}
+
+.titulo {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.etiqueta {
+  flex: 0 0 auto;
+  padding: 5px 9px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 999px;
+  background: #493660;
+  color: #f5eaff;
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.prioridade-baixa {
+  border-left-color: #61c79b;
+}
+
+.prioridade-baixa .etiqueta {
+  background: #1e493d;
+  color: #a8f2d0;
+}
+
+.prioridade-media {
+  border-left-color: #edbd58;
+}
+
+.prioridade-media .etiqueta {
+  background: #55411f;
+  color: #ffe09a;
+}
+
+.prioridade-alta {
+  border-left-color: #e87588;
+}
+
+.prioridade-alta .etiqueta {
+  background: #572b3a;
+  color: #ffc0cb;
+}
+
+.concluida {
+  opacity: 0.58;
+  background: #1b1623;
+}
+
+.concluida .titulo {
+  color: #c4b9ce;
+  text-decoration: line-through;
+  text-decoration-color: var(--dourado);
+}
+
+.botao-concluir,
+.botao-apagar {
+  flex: 0 0 auto;
+  padding: 8px 11px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #fff;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 160ms ease, transform 160ms ease;
+}
+
+.botao-concluir {
+  border-color: #4c9977;
+  background: #276849;
+}
+
+.botao-apagar {
+  border-color: #985567;
+  background: #71384a;
+}
+
+.botao-concluir:hover,
+.botao-apagar:hover {
+  filter: brightness(1.18);
+  transform: translateY(-1px);
+}
+
+.vazio {
+  padding: 28px 18px;
+  border: 1px dashed #67527d;
+  border-radius: 12px;
+  background: rgb(31 23 43 / 72%);
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+.aviso:empty,
+.contador:empty {
+  display: none;
+}
+
+@media (max-width: 620px) {
+  body {
+    padding: 18px 12px;
+  }
+
+  .cartao {
+    margin: auto 0;
+    padding: 25px 18px;
+    border-radius: 15px;
+  }
+
+  .cartao::before {
+    font-size: 0.58rem;
+    letter-spacing: 0.15em;
+  }
+
+  .formulario {
+    grid-template-columns: 1fr;
+  }
+
+  .botao-adicionar {
+    min-height: 46px;
+  }
+
+  .tarefa {
+    flex-wrap: wrap;
+  }
+
+  .titulo {
+    flex-basis: calc(100% - 90px);
+  }
+
+  .etiqueta {
+    margin-left: auto;
+  }
+
+  .botao-concluir,
+  .botao-apagar {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
