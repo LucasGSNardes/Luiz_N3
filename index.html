@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda | JoJo's Bizarre Adventure</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="cartao">
+
+    <figure class="duelo">
+      <img
+        src="https://media1.tenor.com/m/qWi337ERYc0AAAAd/jojo-star-platinum.gif"
+        alt="Star Platinum e The World trocam golpes em um confronto animado"
+        loading="eager"
+      >
+    </figure>
+
+    <h1 class="titulo-pagina">AGENDA</h1>
+
+    <p id="dono" class="dono"></p>
+
+    <form id="form-tarefa" class="formulario">
+      <input
+        id="campo-titulo"
+        class="campo"
+        type="text"
+        placeholder="Qual é a próxima missão da tripulação?"
+        autocomplete="off"
+      >
+
+      <select id="campo-prioridade" class="campo">
+        <option value="baixa">Baixa</option>
+        <option value="media" selected>Média</option>
+        <option value="alta">Alta</option>
+      </select>
+
+      <button type="submit" class="botao-adicionar">Adicionar</button>
+    </form>
+
+    <p id="aviso" class="aviso"></p>
+
+    <p id="contador" class="contador"></p>
+
+    <ul id="lista-tarefas" class="lista"></ul>
+
+  </main>
+
+  <footer class="rodape">Feito por Lucas Gabriel da Silva Nardes e Kauã Martins de Souza</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
