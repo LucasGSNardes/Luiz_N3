@@ -2,7 +2,7 @@
 const API_URL = "https://api-production-7f711ce6.up.railway.app";
 
 
-const NOME_DO_GRUPO = "Stardust Crusaders - Lucas e Kauã";
+const NOME_DO_GRUPO = "Lucas e Kauã";
 
 
 async function carregarLista() {
